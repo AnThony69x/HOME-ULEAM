@@ -21,3 +21,6 @@
 
 # Exportaciones de base de datos para el despliegue (llevan usuarios y correos)
 /despliegue/salida/
+
+# Fotos originales (pesadas, pueden mostrar personas)
+/foto-ULEAM/
