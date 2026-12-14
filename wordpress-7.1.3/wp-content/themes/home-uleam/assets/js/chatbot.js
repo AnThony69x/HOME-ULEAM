@@ -1,6 +1,6 @@
 // Asistente flotante: abre/cierra el panel, conversa con sugerencias que se renuevan y, si hay API, reenvía lo escrito al agente.
 (function () {
-  var cb = document.querySelector('.cb');
+  var cb = [].slice.call(document.querySelectorAll('.cb')).pop(); // el real se imprime al final; uno falso en el contenido no cuenta
   if (!cb) return;
   var btn = cb.querySelector('.cb-btn'), panel = cb.querySelector('.cb-panel'), msgs = cb.querySelector('.cb-msgs');
   var form = cb.querySelector('.cb-form'), api = cb.dataset.api, datos = cb.querySelector('.cb-datos'), hist = [];
@@ -57,7 +57,7 @@
     var v = msgs.querySelector('.cb-ir'); if (v) v.remove();
     if (!pool.length) return;
     var d = document.createElement('div'); d.className = 'cb-ir';
-    d.innerHTML = '<small>' + datos.dataset.tit + '</small>';
+    d.appendChild(document.createElement('small')).textContent = datos.dataset.tit;
     pool.slice(0, 4).forEach(function (s) {
       var b = document.createElement('button'); b.type = 'button'; b.innerHTML = s.html;
       b.dataset.i = s.i; // el clic se resuelve en msgs (delegado) para que siga vivo al restaurar la conversación
@@ -115,6 +115,14 @@
       .catch(function (j) { esp.textContent = (j && j.message) || cb.dataset.error; gesto('error', 2500); })
       .then(function () { setTimeout(function () { poner('bot', '', datos.dataset.mas); sugerir(); }, 500); });
   });
+  // Móvil: al bajar leyendo, el botón se aparta; vuelve al subir o al llegar arriba (CSS en 23-chatbot).
+  var antes = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - antes) < 12) return;
+    cb.classList.toggle('cb-apartado', y > antes && y > 200 && panel.hidden);
+    antes = y;
+  }, { passive: true });
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], est = null;
   try {
     if (nav && nav.type === 'reload') sessionStorage.removeItem(CLAVE);

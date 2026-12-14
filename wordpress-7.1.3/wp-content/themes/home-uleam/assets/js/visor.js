@@ -1,6 +1,6 @@
 // Visor de imágenes del contenido (ej. organigrama): clic para ampliar, zoom con rueda/botones/doble clic y arrastre para mover.
 (function(){
-  var imgs=document.querySelectorAll(".pagina-cont figure.wp-block-image img");
+  var imgs=Array.prototype.filter.call(document.querySelectorAll(".pagina-cont figure.wp-block-image img"),function(i){return !i.closest("a, .universo, .cita")}); // las enlazadas siguen su enlace; las del universo son decorado
   if(!imgs.length&&!document.querySelector(".oc-av[data-grande]"))return;
   var S=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'};
   var ic={lupa:S('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>'),mas:S('<path d="M12 5v14M5 12h14"/>'),menos:S('<path d="M5 12h14"/>'),

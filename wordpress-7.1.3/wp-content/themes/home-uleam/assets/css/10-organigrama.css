@@ -29,13 +29,28 @@
 .oc-tx small{font-size:12px;line-height:1.3;font-weight:600;color:var(--area-dark)}
 /* Tarjeta principal, centrada, con conector hacia el nivel 2 */
 .oc-uno{margin-top:10px}
-.oc-main{width:320px;background:linear-gradient(145deg,#DB2777,#831843);border:0;border-top:4px solid #F9A8D4;box-shadow:0 18px 40px rgba(131,24,67,.35);overflow:visible}
-.oc-main .oc-av{border-bottom-color:#F9A8D4;border-radius:10px 10px 0 0}
-.oc-main .oc-ini{background:linear-gradient(135deg,#46A4FF,#0B5C8E);font-size:84px}
+.oc-mail{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;max-width:100%;font-size:12px;color:var(--azul-medio);overflow-wrap:anywhere}
+.oc-mail:hover span{text-decoration:underline}
+.oc-main .oc-mail{color:#fff;font-size:13px}
+/* Director: tarjeta roja con el avatar azul como los demás e insignia dorada (estándar de colores) */
+.oc-main{width:320px;background:linear-gradient(145deg,var(--rojo),var(--rojo-osc));border:0;border-top:4px solid var(--rojo-claro);box-shadow:0 18px 40px color-mix(in srgb,var(--rojo-osc) 35%,transparent);overflow:visible}
+.oc-main .oc-av{border-bottom-color:var(--rojo-claro);border-radius:10px 10px 0 0}
+.oc-main .oc-ini{background:linear-gradient(135deg,var(--rojo),var(--rojo-osc));font-size:84px}
 .oc-main .oc-tx b{font-size:22px;color:#fff;min-height:0}
 .oc-main .oc-tx small{color:rgba(255,255,255,.85)}
-.oc-main:hover{box-shadow:0 22px 46px rgba(131,24,67,.45)}
+.oc-main:hover{box-shadow:0 22px 46px color-mix(in srgb,var(--rojo-osc) 45%,transparent)}
 .oc-ins{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,#F59E0B,#D97706);color:#3b2300;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+/* Pantallas anchas: las áreas con una o dos personas (salvo la primera) comparten fila */
+@media(min-width:1000px){
+  .oc{display:flex;flex-wrap:wrap;column-gap:var(--e2)}
+  .oc-n{flex:1 1 100%;padding-bottom:var(--e3)}
+  .oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3))){flex:1 1 290px}
+  .oc-n:not(:first-child):has(.oc-c:nth-of-type(2)):not(:has(.oc-c:nth-of-type(3))){flex:2 1 500px}
+  .oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3))) .oc-c{width:190px}
+  .oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3))) .oc-caj{gap:16px}
+  .oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3)))::before,.oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3)))::after{display:none}
+  .oc-n:not(:first-child):not(:has(.oc-c:nth-of-type(3))) .oc-cont{margin-left:12px}
+}
 /* Botón Subir */
 .oc-up{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border:0;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,86,137,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:50}
 .oc-up.ver{opacity:1;visibility:visible;transform:none}
@@ -68,9 +83,7 @@
 .oc-av{transition:transform .4s ease}
 .oc-c:not(.oc-main):hover .oc-av{transform:scale(1.06)}
 .oc-main{animation:oc-brillo 3.2s ease-in-out infinite}
-@keyframes oc-brillo{50%{box-shadow:0 18px 46px rgba(219,39,119,.45),0 0 0 6px rgba(219,39,119,.12)}}
-.oc-ins{background-size:200% 100%;background-image:linear-gradient(90deg,#F59E0B,#FCD34D,#D97706,#F59E0B);animation:oc-ins 3s linear infinite}
-@keyframes oc-ins{to{background-position:200% 0}}
+@keyframes oc-brillo{50%{box-shadow:0 18px 46px color-mix(in srgb,var(--rojo) 45%,transparent),0 0 0 6px color-mix(in srgb,var(--rojo) 12%,transparent)}}
 @media(prefers-reduced-motion:reduce){
   .oc-main,.oc-ins{animation:none}
 }

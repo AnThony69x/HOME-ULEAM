@@ -2,12 +2,7 @@
 // Organigrama editable desde wp-admin: personas (CPT "persona") agrupadas en áreas (taxonomía jerárquica "area").
 // Área principal = nivel (nodo numerado); área hija = subnivel (3.1, 3.2...). Se muestra con el shortcode [organigrama].
 
-const OC_ICONOS = array(
-	'edificio' => 'Edificio', 'maletin' => 'Maletín', 'chip' => 'Computadora / chip', 'herramienta' => 'Herramienta',
-	'graduation-cap' => 'Birrete', 'engranaje' => 'Engranaje', 'bandeja' => 'Bandeja de entrada', 'file-text' => 'Documento',
-	'lapiz' => 'Lápiz', 'bar-chart' => 'Gráfico', 'archive' => 'Archivador', 'scale' => 'Balanza', 'users' => 'Personas',
-	'ayuda' => 'Ayuda', 'shield' => 'Escudo', 'star' => 'Estrella',
-);
+const OC_ICONOS = ULEAM_ICONOS;
 const OC_ESTILOS = array( '' => 'Normal', 'grande' => 'Tarjetas un poco más grandes', 'principal' => 'Principal (tarjeta destacada con insignia)' );
 
 add_action( 'init', function () {
@@ -43,10 +38,7 @@ function oc_campos( $term = null ) {
 			: "<div class='form-field'><label>$label</label>$input" . ( $ayuda ? "<p>$ayuda</p>" : '' ) . '</div>';
 	};
 	wp_nonce_field( 'oc_area', 'oc_nonce' );
-	$fila( 'Color', '<input type="color" name="oc_color" value="' . esc_attr( $v( 'color', '#005689' ) ) . '">', 'Color del nodo, la línea y las tarjetas del nivel. Los subniveles usan el color de su nivel.' );
-	$sel = '';
-	foreach ( OC_ICONOS as $k => $l ) $sel .= '<option value="' . esc_attr( $k ) . '"' . selected( $v( 'icono', 'users' ), $k, false ) . '>' . esc_html( $l ) . '</option>';
-	$fila( 'Ícono', "<select name='oc_icono'>$sel</select>" );
+	$fila( 'Ícono', uleam_selector_icono( 'oc_icono', $v( 'icono', 'users' ) ) );
 	$fila( 'Orden', '<input type="number" name="oc_orden" min="0" value="' . esc_attr( $v( 'orden', 0 ) ) . '" style="width:90px">', 'Posición dentro de su nivel (1, 2, 3...). Define el número que se muestra.' );
 	$sel = '';
 	foreach ( OC_ESTILOS as $k => $l ) $sel .= '<option value="' . esc_attr( $k ) . '"' . selected( $v( 'estilo' ), $k, false ) . '>' . esc_html( $l ) . '</option>';
@@ -58,7 +50,6 @@ add_action( 'area_edit_form_fields', 'oc_campos' );
 
 $oc_guardar = function ( $id ) {
 	if ( ! isset( $_POST['oc_nonce'] ) || ! wp_verify_nonce( $_POST['oc_nonce'], 'oc_area' ) || ! current_user_can( 'manage_categories' ) ) return;
-	update_term_meta( $id, 'color', sanitize_hex_color( wp_unslash( $_POST['oc_color'] ?? '' ) ) ?: '#005689' );
 	$ic = sanitize_key( $_POST['oc_icono'] ?? '' );
 	update_term_meta( $id, 'icono', isset( OC_ICONOS[ $ic ] ) ? $ic : 'users' );
 	update_term_meta( $id, 'orden', absint( $_POST['oc_orden'] ?? 0 ) );
@@ -80,11 +71,13 @@ function oc_areas( $padre ) {
 // Una tarjeta de persona. $color solo se pasa fuera del organigrama (allí --area-color lo hereda el nivel).
 function oc_tarjeta( $p, $cls, $ins, $color = '', $sub = '' ) {
 	$foto = get_the_post_thumbnail_url( $p, 'medium_large' );
+	$mail = get_post_meta( $p->ID, 'correo', true ); // correo institucional, opcional
 	return '<div class="oc-c ' . $cls . '"' . ( $color ? ' style="--area-color:' . esc_attr( $color ) . '"' : '' ) . '>' . ( 'oc-main' === $cls && $ins ? '<span class="oc-ins">' . esc_html( $ins ) . '</span>' : '' )
 		. '<img class="oc-av' . ( $foto ? '' : ' oc-def' ) . '" src="' . esc_url( $foto ?: get_template_directory_uri() . '/assets/avatar.svg' ) . '" alt="' . esc_attr( $p->post_title ) . '" loading="lazy"'
 		// Con foto: el visor (visor.js) abre la versión grande al hacer clic o con Enter.
 		. ( $foto ? ' data-grande="' . esc_url( get_the_post_thumbnail_url( $p, 'full' ) ) . '" tabindex="0" role="button" aria-label="' . esc_attr( 'Ver foto de ' . $p->post_title ) . '"' : '' ) . '>'
-		. '<div class="oc-tx"><b>' . esc_html( $p->post_title ) . '</b>' . ( $sub ? '<small>' . esc_html( $sub ) . '</small>' : '' ) . '</div></div>';
+		. '<div class="oc-tx"><b>' . esc_html( $p->post_title ) . '</b>' . ( $sub ? '<small>' . esc_html( $sub ) . '</small>' : '' )
+			. ( $mail ? '<a class="oc-mail" href="mailto:' . esc_attr( $mail ) . '">' . uleam_icon( 'mail' ) . '<span>' . str_replace( '@', '<wbr>@', esc_html( $mail ) ) . '</span></a>' : '' ) . '</div></div>';
 }
 
 function oc_tarjetas( $area, $estilo ) {

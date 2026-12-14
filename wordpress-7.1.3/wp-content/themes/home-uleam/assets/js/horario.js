@@ -12,7 +12,8 @@
   var lab=at(d),abierto=lab&&m>=ini&&m<fin,e=document.querySelector(".ha-estado"),sig=d,k=0;
   do{sig=(sig+1)%7;k++}while(!at(sig)&&k<7);
   var nom=["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"];
-  if(e){e.classList.add(abierto?"si":"no");e.innerHTML="<b></b><strong>"+(abierto?"Abierto ahora":"Cerrado")+"</strong><span>"+(abierto?"Cierra a las "+txf:lab&&m<ini?"Abre hoy a las "+txi:"Abre "+(k===1?"mañana":nom[sig])+" a las "+txi)+"</span>";}
+  if(e){e.classList.add(abierto?"si":"no");e.innerHTML="<b></b><strong></strong><span></span>";e.querySelector("strong").textContent=abierto?"Abierto ahora":"Cerrado";
+    e.querySelector("span").textContent=abierto?"Cierra a las "+txf:lab&&m<ini?"Abre hoy a las "+txi:"Abre "+(k===1?"mañana":nom[sig])+" a las "+txi;} // textContent: las horas vienen de data-*
   var hoy=document.querySelector('.ha-dias [data-d="'+d+'"]');if(hoy)hoy.classList.add("hoy");
   /* Copiar correo */
   var c=document.querySelector(".ha-copiar");

@@ -53,7 +53,8 @@ El administrador debe poder cambiar textos, datos, imágenes y enlaces sin tocar
   `--rojo-claro`, `--texto`, `--gris`, `--linea`, `--fondo`, y el azul oscuro del banner `--azul-noche`, `--azul-rey`,
   `--grad-azul`). Azules ~80 %, rojos de apoyo ~20 %.
   Nunca rojo sobre azul (ni al revés) como texto/fondo. Un color nuevo se añade como variable, no como hex suelto.
-- **Tipografía:** Montserrat, solo pesos 400 y 600.
+- **Tipografía:** Montserrat, solo pesos 400 y 600. Única excepción: 800 en el titular del hero (`22-hero.css`).
+- **Librerías:** alojadas en `assets/vendor/` con la versión en el nombre, sin CDN; solo en la portada (`inc/recursos.php`).
 - **Iconos:** SVG de trazo tipo Lucide. En PHP usa `uleam_icon('nombre')` (añade el trazo en `functions.php` si falta);
   en CSS, SVG como `mask`/`background` en data URI. **Nunca emojis** como iconos ni en la interfaz.
 - Usa los tokens existentes: `--radio`, `--sombra`, espacios `--e1..--e4` (8/16/24/40 px).

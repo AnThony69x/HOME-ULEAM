@@ -1,139 +1,102 @@
-/* Barra superior, marca/logo, buscador y menú principal con submenús. */
-.topbar{background:var(--grad-azul);color:#fff;font-size:14px}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:16px}
-.topbar a{display:inline-flex;align-items:center;gap:8px}
-.topbar a:hover{text-decoration:underline}
-.sociales{display:flex;align-items:center;gap:10px}
-.sociales a{width:32px;height:32px;border:1px solid #fff;border-radius:50%;justify-content:center;font-size:15px;background:#fff;color:var(--azul-noche);transition:background .2s,color .2s}
-.sociales a:hover{background:transparent;color:#fff;text-decoration:none}
-.marca{background:#fff}
-.marca .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px}
-.logo{display:flex;align-items:center;gap:22px}
-.logo img{height:68px;width:auto}
-.logo .nombre{border-left:1px solid var(--linea);padding-left:22px;font-size:clamp(20px,2.2vw,30px);font-weight:600;color:var(--azul);line-height:1.2;max-width:420px}
-.buscar{display:flex;width:min(360px,100%)}
-.buscar input{flex:1;min-width:0;border:1px solid var(--linea);border-right:0;border-radius:8px 0 0 8px;padding:0 14px;height:44px;font:inherit;font-size:14px;background:var(--fondo)}
-.buscar button{width:48px;height:44px;border:0;background:var(--grad-azul);color:#fff;border-radius:0 8px 8px 0;font-size:20px;display:grid;place-items:center}
-/* El foco rodea todo el buscador (campo + lupa), no solo el campo */
-.buscar{border-radius:8px;transition:box-shadow .2s}
-.buscar:focus-within{box-shadow:0 0 0 3px var(--azul-claro)}
-.buscar input:focus-visible{outline:0;border-color:var(--azul-claro)}
-@media(prefers-reduced-motion:reduce){.buscar{transition:none}}
-.buscar button:hover{background:var(--azul-noche)}
-.navbar-wrap{background:#fff;border-top:1px solid var(--linea);position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-/* Cristal esmerilado (con respaldo blanco si no hay blur) */
-@supports(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-  .navbar-wrap{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-}
-.navbar{position:relative;display:flex;align-items:center;min-height:58px}
-.menu{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
-.menu a{display:block;padding:18px 0 15px;border-bottom:3px solid transparent;transition:.2s;color:var(--texto);cursor:pointer}
-.menu a:hover,.menu a.activo,.menu .current-menu-item>a{color:var(--azul-medio);border-color:var(--rojo)}
-.menu a.activo,.menu .current-menu-item>a{font-weight:600}
-/* Escritorio: los enlaces sin submenú se resaltan al pasar el cursor como los que tienen submenú (píldora azul clara, ver más abajo); el actual conserva el subrayado rojo */
-@media(min-width:861px){
-  .menu>li:not(.menu-item-has-children)>a{position:relative;isolation:isolate}
-  .menu>li:not(.menu-item-has-children)>a::before{content:"";position:absolute;inset:7px -8px;z-index:-1;border-radius:10px;background:var(--azul-cl);border:1px solid color-mix(in srgb,var(--azul-claro) 40%,transparent);opacity:0;transition:opacity .2s}
-  .menu>li:not(.menu-item-has-children):not(.current-menu-item)>a:not(.activo):hover{border-color:transparent;color:var(--azul)}
-  .menu>li:not(.menu-item-has-children):not(.current-menu-item)>a:not(.activo):hover::before{opacity:1}
-}
-@media(prefers-reduced-motion:reduce){.menu>li:not(.menu-item-has-children)>a::before{transition:none}}
+/* Cabecera del Home: barra superior, cabecera azul fija, mega-menú, buscador y botón de admisión. */
+.saltar{position:absolute;left:8px;top:-60px;z-index:100;background:var(--blanco);color:var(--azul-osc);padding:10px 16px;border-radius:8px;font-weight:600}
+.saltar:focus{top:8px}
+body>header{display:contents} /* la barra azul queda fija en toda la página */
+
+/* ===== Barra superior ===== */
+.topbar{background:var(--azul-sombra);color:var(--blanco);font-size:13px;position:relative;z-index:41}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:42px}
+.topbar ul{display:flex;align-items:center;gap:22px;list-style:none}
+.topbar li{position:relative}
+.topbar nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;opacity:.9;white-space:nowrap}
+.topbar nav a:hover{opacity:1;text-decoration:underline}
+.sedes a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--azul-claro)}
+.topbar .sub-menu{display:none;position:absolute;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;min-width:250px;padding:8px;background:var(--blanco);color:var(--texto);border-radius:12px;box-shadow:0 16px 40px rgba(0,20,60,.25)}
+.topbar li:hover>.sub-menu,.topbar li:focus-within>.sub-menu{display:flex}
+.topbar .sub-menu a{display:flex;padding:0 12px;border-radius:8px}
+.topbar .sub-menu a:hover{background:var(--azul-cl);text-decoration:none}
+.topbar .menu-item-has-children>a::after{content:"";width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px)}
+.topbar-der{display:flex;align-items:center;gap:22px}
+.sociales{display:flex;gap:4px}
+.sociales a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15px}
+.sociales a:hover{background:rgba(255,255,255,.16)}
+
+/* ===== Cabecera azul ===== */
+.navbar-wrap{position:sticky;top:0;z-index:40;background:linear-gradient(100deg,var(--azul-noche),var(--azul-rey));color:var(--blanco);box-shadow:0 6px 20px rgba(0,18,48,.22)}
+.navbar{display:flex;align-items:center;gap:clamp(10px,1.4vw,26px);min-height:76px;position:relative}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo img{height:52px;width:auto}
+.marca-txt{display:flex;flex-direction:column;line-height:1.1}
+.marca-txt b{font-size:24px;font-weight:600;letter-spacing:.01em}
+.marca-txt small{font-size:10.5px;opacity:.9;max-width:190px;line-height:1.25}
+.principal{flex:1;min-width:0}
+.menu{display:flex;justify-content:center;list-style:none;gap:clamp(0px,.5vw,10px)}
+.menu>li>a{display:flex;align-items:center;gap:8px;min-height:76px;padding:0 10px;font-size:15px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.menu>li:hover>a,.menu>li.abierto>a,.menu>li.current-menu-ancestor>a,.menu>li.current-menu-item>a{border-bottom-color:var(--blanco)}
+.menu>.menu-item-has-children>a::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.menu>.menu-item-has-children.abierto>a::after{transform:rotate(-135deg)}
+/* Mega-menú: panel del ancho de la cabecera con las opciones en columnas */
+.menu .sub-menu{display:none;position:absolute;left:5vw;right:5vw;top:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:20px;list-style:none;background:var(--blanco);color:var(--texto);border-radius:0 0 20px 20px;box-shadow:0 28px 50px rgba(0,18,48,.28)}
+.menu li:hover>.sub-menu,.menu li.abierto>.sub-menu{display:grid;animation:menu-baja .2s ease-out}
+.menu .sub-menu a{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;height:100%}
+.menu .sub-menu a .ico{flex:none;width:38px;height:38px;padding:9px;border-radius:10px;background:var(--azul-cl);color:var(--azul)}
+.menu .sub-menu a:hover,.menu .sub-menu a:focus-visible{background:var(--azul-cl)}
+.menu .sub-menu a:hover .ico{background:var(--blanco)}
+.mm-txt{display:flex;flex-direction:column}
+.mm-txt b{font-size:14px;font-weight:600;color:var(--azul-osc)}
+.mm-txt small{font-size:12.5px;color:var(--gris);line-height:1.4}
+@keyframes menu-baja{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Buscador: botón con lupa que despliega el campo (<details>) */
+.buscar-caja{flex:none}
+.buscar-caja summary{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:20px;list-style:none;cursor:pointer}
+.buscar-caja summary::-webkit-details-marker{display:none}
+.buscar-caja summary:hover,.buscar-caja[open] summary{background:rgba(255,255,255,.16)}
+.buscar-panel{position:absolute;top:calc(100% + 8px);right:5vw;width:min(420px,90vw);padding:12px;gap:0;background:var(--blanco);border-radius:14px;box-shadow:0 20px 40px rgba(0,18,48,.28);display:flex}
+.buscar input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--linea);border-right:0;border-radius:10px 0 0 10px;font:inherit;font-size:16px;color:var(--texto);background:var(--fondo)}
+.buscar button{display:grid;place-items:center;width:50px;height:46px;border:0;border-radius:0 10px 10px 0;background:var(--grad-azul);color:var(--blanco);font-size:20px}
+.btn-admision{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 24px;border-radius:999px;background:var(--blanco);color:var(--azul-osc);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+.btn-admision:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .iconbtn{background:none;border:1px solid var(--linea);border-radius:10px;width:42px;height:42px;color:var(--azul);font-size:20px;display:grid;place-items:center}
-/* ===== RESPONSIVE ===== */
-.menu-btn{display:none}
-/* Móvil: el menú es un panel desplegable del ancho de la pantalla, con scroll propio */
-@media(max-width:860px){
-  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 16px 16px;border-top:1px solid var(--linea);box-shadow:0 18px 32px rgba(0,40,100,.16);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
-  .navbar{justify-content:flex-end}
-  .marca .wrap{flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-  .logo img{height:52px}
-}
-@media(max-width:860px){
-  .menu.abierto{display:flex}
-  .menu>li{border-bottom:1px solid var(--linea)}
-  .menu>li:last-child{border-bottom:0}
-  .menu a{padding:14px 6px;border-bottom:0;font-size:15px}
-  .menu a.activo,.menu .current-menu-item>a{box-shadow:inset 3px 0 var(--rojo);padding-left:14px;border-radius:0 8px 8px 0;background:var(--azul-cl)}
-  .menu-btn{display:grid}
-}
-/* Pantallas pequeñas: marca compacta y la palabra "Síguenos" oculta (quedan los íconos) */
-@media(max-width:480px){
-  .topbar{font-size:13px}
-  .topbar .wrap{gap:10px}
-  .sociales{font-size:0;gap:6px}
-  .logo{gap:14px}
-  .logo img{height:44px}
-  .logo .nombre{font-size:17px;padding-left:14px}
-}
-/* Submenús */
-.menu li{position:relative}
-.menu .menu-item-has-children>a::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}
-.menu .sub-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 12px 24px rgba(0,0,0,.12);padding:8px;list-style:none;z-index:40}
-.menu li:hover>.sub-menu,.menu li:has(:focus-visible)>.sub-menu{display:block}
-.menu .sub-menu a{padding:10px 12px;border:0;border-radius:6px;font-weight:400;white-space:nowrap}
-.menu .sub-menu a:hover,.menu .sub-menu .current-menu-item>a{background:var(--azul-cl);color:var(--azul)}
-/* Móvil: submenús plegables con el botón de flecha que añade assets/js/menu.js */
-.sub-toggle{display:none;width:44px;height:44px;flex:none;border:0;border-radius:10px;background:none;color:var(--azul);place-items:center}
-.sub-toggle .ico{font-size:20px;transition:transform .2s}
-.menu li.abierto>.sub-toggle .ico{transform:rotate(180deg)}
-@media(max-width:860px){
-  .menu .menu-item-has-children{display:flex;flex-wrap:wrap;align-items:center}
-  .menu .menu-item-has-children>a{flex:1;min-width:0}
-  .sub-toggle{display:grid}
-  .sub-toggle:hover{background:var(--azul-cl)}
-  .menu .sub-menu,.menu li:hover>.sub-menu,.menu li:has(:focus-visible)>.sub-menu{display:none;flex-basis:100%;position:static;box-shadow:none;border:0;border-left:2px solid var(--azul-cl);border-radius:0;margin:0 0 10px 8px;padding:0 0 0 10px;min-width:0}
-  .menu li.abierto>.sub-menu{display:block}
-  .menu .sub-menu a{padding:11px 8px;font-size:14px;white-space:normal;color:var(--gris)}
-  .menu .menu-item-has-children>a::after{display:none}
-}
-@media(max-width:1100px) and (min-width:861px){
-  .menu{gap:20px;font-size:14px}
-}
-/* Submenú estilo tarjeta */
-@media(min-width:861px){
-  .menu>.menu-item-has-children>a{padding:9px 13px;margin:9px 0;border:1px solid transparent;border-radius:9px}
-  .menu>.menu-item-has-children:hover>a,.menu>.menu-item-has-children:has(:focus-visible)>a{background:var(--azul-cl);border-color:#c9dcf0;color:var(--azul);font-weight:600}
-  .menu .menu-item-has-children>a::after{width:7px;height:7px;border:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s;margin-left:10px}
-  .menu .menu-item-has-children:hover>a::after,.menu .menu-item-has-children:has(:focus-visible)>a::after{transform:rotate(-135deg) translate(-2px,-1px)}
-  .menu .sub-menu{top:calc(100% - 2px);min-width:270px;padding:10px;border-radius:16px;border-color:var(--linea);box-shadow:0 16px 40px rgba(0,40,100,.16)}
-  .menu .sub-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-  .menu .sub-menu a{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:10px;color:var(--gris);font-size:14px;border-left:3px solid transparent}
-  .menu .sub-menu a:hover{background:var(--azul-cl);color:var(--azul)}
-  .menu .sub-menu .current-menu-item>a{background:#e3eefb;color:var(--azul);font-weight:600;border-left-color:var(--rojo);border-radius:4px 10px 10px 4px}
-  .menu .sub-menu .current-menu-item>a::after{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230059A8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
-}
-@media(min-width:861px){
-  .menu{gap:clamp(14px,2vw,34px)}
-  .menu a{white-space:nowrap}
-}
-@media(min-width:861px) and (max-width:1300px){
-  .menu{font-size:14px}
-}
-@media(min-width:861px){
-  .menu{gap:clamp(18px,1.8vw,34px)}
-}
-@media(min-width:861px) and (max-width:1600px){
-  .menu{font-size:14px}
-  /* Menú compacto en portátiles: varios elementos con submenú no caben con el relleno completo. */
-  .menu>.menu-item-has-children>a{padding:9px 8px}
-  .menu .menu-item-has-children>a::after{margin-left:6px}
-}
-@media(min-width:861px) and (max-width:1365px){
-  .menu{flex-wrap:wrap;column-gap:18px;font-size:13px}
-}
-/* El padre del submenú queda marcado cuando estás en una de sus páginas */
-.menu .current-menu-ancestor>a{color:var(--azul);font-weight:600}
-@media(min-width:861px){
-  .menu>.current-menu-ancestor::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:3px;background:var(--rojo)}
-  .menu>.current-menu-ancestor:hover::after,.menu>.current-menu-ancestor:has(:focus-visible)::after{display:none}
-  .menu .current-menu-ancestor>a::after{transform:rotate(-135deg) translate(-2px,-1px)}
-}
-/* Flecha → del submenú: aparece y se desliza al pasar el mouse o enfocar */
-@media(min-width:861px){
-  .menu .sub-menu a::after{content:"";width:16px;height:16px;flex:none;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230059A8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
-  .menu .sub-menu a:hover::after,.menu .sub-menu a:focus-visible::after,.menu .sub-menu .current-menu-item>a::after{opacity:1;transform:none}
-  .menu .sub-menu a:hover::after{transform:translateX(3px)}
-  .menu .sub-menu a{transition:background .2s,color .2s,padding-left .2s}
-  .menu .sub-menu a:hover{padding-left:20px}
+.menu-btn,.sub-toggle{display:none}
+
+@media(min-width:1100px) and (max-width:1365px){
+  .menu>li>a{font-size:13.5px;padding:0 6px}
+  .marca-txt small{display:none}
+  .btn-admision{padding:0 16px}
 }
 
+/* ===== Tableta y móvil: menú en panel plegable ===== */
+@media(max-width:1099px){
+  .navbar{min-height:66px;gap:8px}
+  .principal{position:static;flex:0}
+  .logo{margin-right:auto}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;width:auto;height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:var(--blanco);font:inherit;font-size:14px;font-weight:600}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;padding:12px 12px 20px;background:var(--blanco);color:var(--texto);border-radius:0 0 22px 22px;box-shadow:0 24px 40px rgba(0,20,60,.28);max-height:calc(100dvh - var(--menu-top,70px) - 16px);overflow-y:auto;overscroll-behavior:contain}
+  .menu.abierto{display:flex;animation:menu-baja .2s ease-out}
+  .menu>li{display:flex;flex-wrap:wrap;align-items:center}
+  .menu>li>a{flex:1;min-height:48px;padding:0 14px;border:0;font-size:16px;white-space:normal}
+  .menu>.menu-item-has-children>a::after{display:none}
+  .menu>li.abierto{background:var(--fondo);border-radius:14px}
+  .sub-toggle{display:grid;place-items:center;width:44px;height:44px;margin-right:4px;border:0;border-radius:10px;background:var(--azul-cl);color:var(--azul)}
+  .sub-toggle .ico{font-size:20px;transition:transform .2s}
+  .menu li.abierto>.sub-toggle .ico{transform:rotate(180deg)}
+  .menu .sub-menu,.menu li:hover>.sub-menu{display:none;position:static;flex-basis:100%;grid-template-columns:1fr;padding:4px 8px 10px;box-shadow:none;background:transparent}
+  .menu li.abierto>.sub-menu{display:grid}
+  .menu .sub-menu a{background:var(--blanco)}
+  html:has(.menu.abierto){overflow:hidden}
+  html:has(.menu.abierto) .cb{visibility:hidden}
+}
+@media(max-width:860px){
+  .sedes{display:none}
+  .topbar .wrap{justify-content:flex-end}
+  .topbar-der{width:100%;justify-content:space-between;gap:10px}
+  .topbar ul{gap:14px}
+  .topbar li:first-child>.sub-menu{right:auto;left:0}
+}
+@media(max-width:560px){
+  .btn-admision{display:none} /* la opción sigue en Estudia → Admisión */
+  .marca-txt small{display:none}
+  .sociales{display:none} /* siguen en el pie */
+}
+@media(prefers-reduced-motion:reduce){.menu .sub-menu,.menu.abierto{animation:none!important}.btn-admision,.btn-admision:hover{transition:none;transform:none}}

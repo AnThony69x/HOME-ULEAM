@@ -1,0 +1,73 @@
+/* Sección "universo" de la portada: fotos que flotan alrededor de una frase y accesos con iconos grandes.
+   Sin JavaScript (y en el editor) es una rejilla ordenada; universo.js añade .vivo para dispersar las fotos. */
+.universo{position:relative;overflow:hidden;margin-inline:calc(50% - 50vw);padding:clamp(48px,6vw,96px) 5vw;color:var(--blanco);text-align:center;background:radial-gradient(60% 45% at 50% 32%,var(--azul-rey),transparent 70%),linear-gradient(180deg,var(--azul-noche),var(--azul-sombra))}
+.universo>.wp-block-group__inner-container{max-width:none}
+.universo .uni-escena{position:relative}
+.universo .uni-frase{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.universo .uni-kicker{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-claro);margin-bottom:14px}
+.universo h2{font-size:clamp(28px,3.8vw,54px);font-weight:800;line-height:1.14;text-wrap:balance;margin-bottom:26px}
+.universo h2 .word{display:inline-block}
+.universo .wp-block-buttons{display:flex;justify-content:center}
+.universo .wp-block-button__link{display:inline-flex;align-items:center;min-height:46px;padding:0 28px;border-radius:999px;background:var(--blanco);color:var(--azul-osc);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+.universo .wp-block-button__link:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+
+/* Fotos: rejilla por defecto */
+.universo .wp-block-gallery.has-nested-images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:var(--e4) 0 0}
+.universo .wp-block-gallery.has-nested-images figure.wp-block-image{width:auto!important;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.universo .wp-block-gallery.has-nested-images figure.wp-block-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,8,30,.5)}
+
+/* Dispersas (escritorio con movimiento): posición, ancho y ritmo por foto */
+.universo.vivo .uni-escena{min-height:clamp(600px,88vh,820px);display:flex;align-items:center;justify-content:center}
+.universo.vivo .wp-block-gallery.has-nested-images{position:absolute;inset:0;display:block;margin:0;pointer-events:none}
+.universo.vivo .wp-block-gallery.has-nested-images figure.wp-block-image{position:absolute;pointer-events:auto;width:var(--w)!important;left:var(--x);top:var(--y)}
+.universo.vivo figure.wp-block-image:nth-child(1){--x:2%;--y:5%;--w:15vw;--t:7s}
+.universo.vivo figure.wp-block-image:nth-child(2){--x:21%;--y:0%;--w:11vw;--t:9s}
+.universo.vivo figure.wp-block-image:nth-child(3){--x:66%;--y:2%;--w:12vw;--t:8s}
+.universo.vivo figure.wp-block-image:nth-child(4){--x:83%;--y:11%;--w:14vw;--t:10s}
+.universo.vivo figure.wp-block-image:nth-child(5){--x:0%;--y:42%;--w:12vw;--t:11s}
+.universo.vivo figure.wp-block-image:nth-child(6){--x:86%;--y:48%;--w:12vw;--t:7.5s}
+.universo.vivo figure.wp-block-image:nth-child(7){--x:6%;--y:73%;--w:14vw;--t:9.5s}
+.universo.vivo figure.wp-block-image:nth-child(8){--x:28%;--y:80%;--w:11vw;--t:8.5s}
+.universo.vivo figure.wp-block-image:nth-child(9){--x:60%;--y:79%;--w:12vw;--t:10.5s}
+.universo.vivo figure.wp-block-image:nth-child(10){--x:79%;--y:76%;--w:14vw;--t:8s}
+.universo.vivo figure.wp-block-image:nth-child(n+11){display:none}
+.universo.vivo figure.wp-block-image img{animation:flotar var(--t,8s) ease-in-out infinite alternate;transition:scale .35s,border-color .35s}
+.universo.vivo figure.wp-block-image img:hover{scale:1.18;border-color:var(--azul-claro)}
+.universo.vivo figure.wp-block-image:hover{z-index:3}
+@keyframes flotar{from{translate:0 -10px;rotate:-2deg}to{translate:0 12px;rotate:2deg}}
+
+/* Accesos con iconos grandes (menú "Accesos rápidos") */
+.universo .accesos-wrap,.inicio-cont .universo .accesos-wrap{position:relative;z-index:2;margin:var(--e4) 0 0;padding:0}
+.universo .accesos,.inicio-cont .universo .accesos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);max-width:1280px;margin-inline:auto}
+.universo .acceso{--mx:50%;--my:50%;position:relative;overflow:hidden;gap:12px;padding:34px 18px 24px;color:var(--blanco);background:radial-gradient(220px circle at var(--mx) var(--my),rgba(70,164,255,.28),transparent 70%),rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:24px;box-shadow:none}
+.universo .acceso:hover{border-color:var(--azul-claro);box-shadow:0 22px 44px rgba(0,8,30,.55);transform:translateY(-8px)}
+.universo .acceso .icono,.universo .acceso:nth-child(n) .icono{position:relative;width:112px;height:112px;font-size:60px;border-radius:50%;background:linear-gradient(150deg,var(--azul-medio),var(--azul-noche));color:var(--blanco);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 14px 30px rgba(0,8,30,.45)}
+.universo .acceso .icono::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--azul-claro) 70%,transparent);animation:girar 18s linear infinite}
+.universo .acceso:hover .icono::after{animation-duration:5s}
+.universo .acceso .icono svg{width:58px;height:58px;stroke-width:1.5;animation:mecer 4.5s ease-in-out infinite alternate}
+.universo .acceso:nth-child(2n) .icono svg{animation-delay:-2.2s}
+.universo .acceso:hover .icono{transform:scale(1.1)}
+.universo .acceso b{color:var(--blanco);font-size:18px}
+.universo .acceso small{color:rgba(255,255,255,.82)}
+.universo .acceso-ir{color:var(--azul-claro)}
+@keyframes girar{to{rotate:1turn}}
+@keyframes mecer{from{translate:0 -4px;rotate:-6deg}to{translate:0 4px;rotate:6deg}}
+
+/* Botón de pausa de todo el movimiento de la sección */
+.uni-pausa{position:absolute;right:5vw;top:20px;z-index:4;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,18,48,.5);color:var(--blanco);cursor:pointer}
+.universo.quieto *,.universo.quieto *::after{animation-play-state:paused!important}
+
+@media(max-width:1000px){.universo .accesos,.inicio-cont .universo .accesos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .universo .wp-block-gallery.has-nested-images{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .universo figure.wp-block-image:nth-child(n+10){display:none}
+}
+@media(max-width:560px){
+  .universo{padding-inline:var(--e2)}
+  .universo .accesos,.inicio-cont .universo .accesos{gap:12px}
+  .universo .acceso{padding:24px 8px 14px}
+  .universo .acceso .icono,.universo .acceso:nth-child(n) .icono{width:78px;height:78px}
+  .universo .acceso .icono svg{width:40px;height:40px}
+  .universo .acceso b{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.universo *,.universo *::after{animation:none!important;transition:none!important}.universo .acceso:hover,.universo .acceso:hover .icono{transform:none}}

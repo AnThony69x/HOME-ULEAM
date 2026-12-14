@@ -1,0 +1,15 @@
+/* Cita de la autoridad en la portada: foto en círculo con aro y texto al lado */
+.cita{display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,112px);padding:clamp(56px,9vh,112px) 5vw;background:var(--fondo)}
+.cita>.wp-block-group__inner-container{display:contents} /* envoltorio que añade WordPress en la web */
+.cita figure.cita-foto{flex:0 0 min(420px,38vw);margin:0;padding:22px;border:2px solid var(--azul-claro);border-radius:50%}
+.cita .cita-foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.cita-texto{max-width:640px}
+.cita-texto::before{content:"\201C";display:block;font-size:120px;font-weight:600;line-height:.8;color:var(--azul-claro)}
+.cita-texto p.cita-frase{font-size:clamp(24px,3.2vw,48px);line-height:1.25;color:var(--texto);margin-bottom:32px}
+.cita-frase strong{font-weight:600;color:var(--azul-osc)}
+.cita-texto p.cita-nombre{font-weight:600;margin:0;border-left:4px solid var(--azul-claro);padding-left:16px}
+.cita-texto p.cita-cargo{color:var(--gris);margin:0;border-left:4px solid var(--azul-claro);padding-left:16px}
+@media(max-width:860px){
+  .cita{flex-direction:column;gap:32px;padding-left:24px;padding-right:24px}
+  .cita figure.cita-foto{flex:none;width:min(280px,72vw);padding:12px}
+}

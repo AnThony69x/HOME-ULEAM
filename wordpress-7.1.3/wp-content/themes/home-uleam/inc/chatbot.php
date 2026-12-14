@@ -5,7 +5,7 @@
 const CB_TEXTOS = array(
 	'cb_boton'   => array( 'Texto del botón flotante', '¿Te ayudo?' ),
 	'cb_titulo'  => array( 'Título del chat', 'Asistente virtual' ),
-	'cb_saludo'  => array( 'Mensaje de bienvenida', '¡Hola! Soy el asistente virtual de Universidad Laica Eloy Alfaro de Manabí. ¿Qué necesitas? Cuéntame con tus palabras o elige una de las opciones de abajo.' ),
+	'cb_saludo'  => array( 'Mensaje de bienvenida', '¡Hola! Soy el asistente virtual de la Uleam. ¿Qué necesitas? Cuéntame con tus palabras o elige una de las opciones de abajo.' ),
 	'cb_error'   => array( 'Mensaje si el agente no responde', 'No pude obtener una respuesta. Intenta de nuevo o elige una pregunta frecuente.' ),
 	'cb_docs'    => array( 'Mensaje antes de la lista de documentos encontrados', 'Encontré estos documentos:' ),
 	'cb_nada'    => array( 'Mensaje cuando no hay respuesta ni documentos', 'No encontré una respuesta. Prueba con otras palabras o elige una de estas preguntas:' ),
