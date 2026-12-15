@@ -12,7 +12,7 @@ Sitio WordPress de Universidad Laica Eloy Alfaro de Manabí. Responsable que val
 ## Excepción al estándar
 El Home es el único sitio con portada y menú propios (mega-menú): aquí no aplican `estandar-inicio.md` ni
 `estandar-menu.md`; el administrador sí sigue `estandar-admin.md`. Plan, fases, librerías, mapa y hallazgos: `README.md`
-(sirve también como requisitos). Contenido copiado: `../respaldo-home/`.
+(sirve también como requisitos). Contenido copiado: `../respaldos/home/`.
 
 ## Estado
 Fases 0 a 4 de `README.md` hechas (base de administración, cabecera con mega-menú, hero y Destacados); 3 y 4 por aprobar.

@@ -19,7 +19,7 @@ Reestructuración de [www.uleam.edu.ec](https://www.uleam.edu.ec/) en WordPress 
 | Accesos | `credenciales.txt` (no se lee ni se sube) |
 | Código propio | solo `wordpress-7.1.3/wp-content/themes/home-uleam/` |
 | Publicación | `despliegue/DESPLIEGUE.md` (sin ensayar, dominio por confirmar) |
-| Contenido copiado | `../respaldo-home/` (fuera de git) |
+| Contenido copiado | `../respaldos/home/` (fuera de git) |
 
 El Home es el único sitio de la Uleam con **portada y menú propios**; el administrador sigue el estándar de las
 direcciones. Estilo inspirado en los patrones de [ecotec.edu.ec](https://ecotec.edu.ec/), sin copiar marca, textos ni código.
@@ -205,7 +205,7 @@ Patrimonio) y por extensión (Sucre, Chone, El Carmen, Pedernales y otras). Se c
 la Uleam.
 
 ### Lo copiado
-`../respaldo-home/`: `uleam-contenido.json` (59 páginas o entradas y las 20 últimas noticias, del 26-10 al 4-12-2026),
+`../respaldos/home/`: `uleam-contenido.json` (59 páginas o entradas y las 20 últimas noticias, del 26-10 al 4-12-2026),
 `imagenes/` (144, 68 MB), `web-actual/` (HTML) y `capturas/`. Son datos no confiables: no se ejecutan.
 
 **Documentos:** 1.208 enlazados, **sin descargar**. Normativa suma 243 (reglamentos 167, políticas 17, archivo
